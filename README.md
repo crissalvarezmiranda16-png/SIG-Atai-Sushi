@@ -6,9 +6,19 @@
 
 ## 1. Descripción del Proyecto
 
-Este proyecto consiste en el desarrollo de un Sistema de Información para la Gestión (SIG) diseñado para la PyME **Atai Sushi**. La solución es una aplicación de escritorio que permite la gestión integral de inventarios, costeo de recetas, registro de pedidos (TPV) y la generación automática de reportes financieros y operativos.
+Este proyecto consiste en el desarrollo e implementación de un Sistema de Información para la Gestión (SIG) diseñado a medida para la PyME Atai Sushi. La solución es una plataforma de gestión que centraliza las operaciones críticas del negocio, permitiendo el control integral de inventarios, el costeo dinámico de recetas y el registro de ventas en un entorno unificado.
 
-El sistema soluciona la problemática de la gestión manual mediante una base de datos relacional que automatiza el cálculo del Costo de Mercadería Vendida (CMV) y el control de mermas en tiempo real.
+El sistema aborda y soluciona la problemática de la gestión manual y fragmentada, reemplazando el uso de planillas de cálculo y registros en papel por una base de datos relacional robusta.
+
+Sus principales capacidades son:
+
+Automatización Financiera: Cálculo automático del Costo de Mercadería Vendida (CMV) y generación de Estado de Resultados (P&L) en tiempo real.
+
+Control de Stock: Descuento automático de ingredientes basado en recetas estándar al momento de la venta.
+
+Gestión de Mermas: Registro y valorización de pérdidas para control de costos.
+
+Interfaz Unificada: Panel de control para perfiles de Administrador, Caja y Cocina.
 
 ## 2. Tecnologías Utilizadas
 
