@@ -47,65 +47,84 @@ El código fuente entregado está organizado de la siguiente manera:
 
 ## 4. Guía de Instalación y Configuración
 
-Sigue estos pasos secuenciales para desplegar el sistema en un entorno local:
+Siga estrictamente estos pasos para desplegar el sistema en un entorno local de desarrollo.
 
-### Paso 1: Configuración de la Base de Datos
+Requisitos Previos del Sistema:
+- Sistema Operativo: Windows 10/11, macOS o Linux.
+- Python: Versión 3.8 o superior.
+- MySQL Server: Versión 5.7 o 8.0 (XAMPP recomendado para facilidad de uso).
+- 
+### Paso 1: Configuración del Motor de Base de Datos (MySQL)
 
-1. Asegúrese de tener instalado **MySQL Server** (puede usar XAMPP, WAMP o MySQL Community Server).
-2. Abra su herramienta de administración SQL (MySQL Workbench, DBeaver, etc.).
-3. Ejecute el script **`BDD_AtaiSushi.sql`**.
-   * _Acción:_ Este script creará la base de datos, las tablas y cargará los insumos y productos base.
+1. Iniciar el Servidor: Asegúrese de que el servicio MySQL esté ejecutándose (ej. Panel de control de XAMPP -> MySQL -> Start).
+2. Importar el Script SQL:
+   - Abra su herramienta de administración SQL (phpMyAdmin, MySQL Workbench, DBeaver).
+   - Abra el archivo BDD_AtaiSushi.sql incluido en este repositorio.
+   - Ejecute el script completo.
+   - Verificación: Confirme que se haya creado la base de datos llamada atai_sushi_sig y que contenga las tablas pobladas (ej. tabla productos con datos).
 
 ### Paso 2: Configuración del Entorno Python
-
-Asegúrese de tener Python instalado. Instale las dependencias necesarias ejecutando el siguiente comando en su terminal:
-
+1. Verificar Python: Abra una terminal (CMD o PowerShell) y ejecute python --version. Si no está instalado, descárguelo desde python.org.
+2. Instalar Dependencias: Ejecute el siguiente comando para instalar las librerías gráficas y de conexión:
+   
 ```bash
 pip install PyQt5 pymysql
 ```
 
 ### Paso 3: Ejecución de la Aplicación
 
-Navegue desde su terminal a la carpeta donde descargó este repositorio.
-
-Ejecute el archivo principal:
-
-Bash
-
+1. Manteniendo la terminal abierta en la carpeta del proyecto, ejecute el archivo principal:
+```bash
 python main.py
+```
 
-## &#x20;5. Manual de Uso Básico
+2. Pantalla de Conexión: Se abrirá la ventana de "Ingreso DB".
+3. Credenciales: Ingrese los datos de su servidor local.
+   - Host: localhost
+   - Usuario: root (Estándar en XAMPP)
+   - Clave: (Ingrese su clave personal de MySQL).
+     
+4. Presione "CONECTAR". Si la configuración es correcta, accederá al Menú Principal.
+   
+## 5. Manual de Uso Básico
 
-### A. Inicio de Sesión
+### A. Inicio de Sesión y Conexión
 
-Al iniciar la aplicación, ingrese las credenciales de su servidor MySQL local (Host, Usuario y Clave). Si usa XAMPP por defecto, el usuario suele ser root y la clave vacía.
+Al iniciar la aplicación, el sistema solicitará las credenciales del servidor de base de datos. Una vez conectado, verá el panel principal de navegación.
+Nota sobre Roles: El sistema está diseñado para diferentes perfiles. Algunas funciones (como el Estado de Resultados) pueden requerir permisos de "Administrador".
 
-### B. Funcionalidades Principales
+### B. Funcionalidades Principales por Módulo
 
-Módulo de Inventario:
+1. Módulo de Inventario:
+   - Monitor de Stock: Visualice el listado completo de insumos. El sistema utiliza un código de colores:
+     🔴 Rojo: Stock crítico o bajo el mínimo (requiere reposición).
+     ⚪ Blanco: Stock normal.
+   - Registrar Compra: Use esta opción para ingresar facturas de proveedores. El sistema aumentará el stock y recalculará el Precio Promedio Ponderado (PPP) automáticamente.
+   - Registrar Pérdida: Permite dar de baja insumos por merma (vencimiento, daño), manteniendo la trazabilidad del motivo.
 
-Permite visualizar el stock actual. Los insumos bajo el stock mínimo se resaltan en rojo.
+ 2. Módulo de Pedidos (Punto de Venta - TPV)
+Diseñado para el uso diario de la cajera:
 
-Permite registrar compras ("Entradas") y pérdidas ("Salidas"), actualizando el costo promedio automáticamente.
+a) Seleccione la Categoría y el Producto del menú desplegable.
 
-Módulo de Pedidos (TPV):
+b) Ingrese la cantidad y presione "Agregar al Pedido".
 
-Seleccione productos del menú para armar un pedido.
+c) Al finalizar, presione "Confirmar Venta".
+   - Acción del Sistema: Descuenta automáticamente los ingredientes del inventario basándose en la Receta Estándar y registra el costo histórico de la transacción.
 
-Al confirmar la venta, el sistema descuenta automáticamente los ingredientes del inventario (según la tabla recetas) mediante Triggers SQL.
 
-Reportes:
+3. Reportes y Finanzas
+Estado de Resultados (P&L): Seleccione un rango de fechas para generar el reporte financiero. El sistema calcula automáticamente:
+- (+) Ingresos por Ventas.
+- (-) Costo de Mercadería Vendida (CMV Real).
+- (-) Gastos Operativos y Mermas.
+- (=) Utilidad Neta Real.
 
-Estado de Resultados: Genera el reporte financiero filtrando por fechas, calculando Ingresos vs. CMV y Gastos.
-
-KPIs: Muestra métricas de Tasa de Quiebre y Porcentaje de Mermas.
+KPIs Operacionales: Visualización gráfica de métricas clave como la Tasa de Quiebre de Stock y el Porcentaje de Mermas sobre compras.
 
 ## 6. Autores (Equipo de Trabajo)
-
-Cristian Álvarez Miranda
-
-Maximiliano Hurtado Cerda
-
-Joaquín López Lock
-
-Ignacio Mera Solís
+Este proyecto fue desarrollado por el Grupo 6 para la asignatura de Sistemas de Información para la Gestión:
+- Cristian Álvarez Miranda
+- Maximiliano Hurtado Cerda
+- Joaquín López Lock
+- Ignacio Mera Solís
